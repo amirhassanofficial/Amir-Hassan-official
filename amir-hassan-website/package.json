@@ -1,0 +1,11 @@
+{
+  "name": "amir-hassan-website",
+  "private": true,
+  "type": "module",
+  "description": "Personal brand website of Amir Hassan — static site generator (no dependencies).",
+  "scripts": {
+    "build": "node build.mjs",
+    "check": "node scripts/check.mjs",
+    "serve": "python -m http.server 8080 --directory dist"
+  }
+}
