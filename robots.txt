@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /forms/
 
-Sitemap: https://amirhassanofficial.com/sitemap.xml
+Sitemap: https://www.amirhassanofficial.com/sitemap.xml

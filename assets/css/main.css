@@ -621,6 +621,10 @@ section,
 /*--------------------------------------------------------------
 # About Section
 --------------------------------------------------------------*/
+#about .img-fluid {
+  max-width: 80%;
+}
+
 .about .content h2 {
   font-weight: 700;
   font-size: 24px;
@@ -651,34 +655,42 @@ section,
 /*--------------------------------------------------------------
 # Stats Section
 --------------------------------------------------------------*/
+.stats.section {
+  padding: 30px 0;
+}
+
+.stats .row {
+  --bs-gutter-y: 0.5rem;
+}
+
 .stats .stats-item {
-  padding: 30px;
+  padding: 12px 15px;
   width: 100%;
 }
 
 .stats .stats-item i {
   color: var(--accent-color);
   display: block;
-  font-size: 44px;
+  font-size: 30px;
   float: left;
   line-height: 0;
 }
 
 .stats .stats-item .purecounter {
   color: var(--heading-color);
-  font-size: 48px;
-  line-height: 40px;
+  font-size: 32px;
+  line-height: 30px;
   display: block;
   font-weight: 700;
-  margin-left: 60px;
+  margin-left: 44px;
 }
 
 .stats .stats-item p {
   color: color-mix(in srgb, var(--default-color), transparent 40%);
-  padding: 15px 0 0 0;
-  margin: 0 0 0 60px;
+  padding: 8px 0 0 0;
+  margin: 0 0 0 44px;
   font-family: var(--heading-font);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 /*--------------------------------------------------------------
@@ -839,7 +851,7 @@ section,
   padding: 15px;
 }
 
-.portfolio .portfolio-content .portfolio-info h4 {
+.portfolio .portfolio-content .portfolio-info h3 {
   font-size: 14px;
   padding: 5px 10px;
   font-weight: 400;
@@ -1235,12 +1247,12 @@ section,
   margin-bottom: 20px;
 }
 
-.service-details h3 {
+.service-details h2 {
   font-size: 26px;
   font-weight: 700;
 }
 
-.service-details h4 {
+.service-details h2.side-title {
   font-size: 20px;
   font-weight: 700;
 }
@@ -1487,5 +1499,586 @@ section,
 
   .hero h1 .hero-subtitle {
     font-size: 18px;
+  }
+}
+
+/* <picture> wrappers must not affect layout */
+.hero picture,
+.profile-img picture,
+.venture-logo picture {
+  display: contents;
+}
+
+/* FAQ (About page): accordion built on <details>, works without JavaScript */
+.faq-plain .section-title {
+  padding-bottom: 30px;
+}
+
+/* Two independent columns, so an open answer never leaves a gap beside it */
+.faq-plain .faq-list {
+  display: grid;
+  gap: 12px 24px;
+}
+
+@media (min-width: 992px) {
+  .faq-plain .faq-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.faq-plain .faq-entry {
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  border-radius: 8px;
+  transition: border-color 0.3s;
+}
+
+.faq-plain .faq-entry + .faq-entry {
+  margin-top: 12px;
+}
+
+.faq-plain .faq-entry[open],
+.faq-plain .faq-entry:hover {
+  border-color: color-mix(in srgb, var(--accent-color), transparent 40%);
+}
+
+.faq-plain summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-plain summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-plain summary:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.faq-plain summary h3 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.faq-plain .faq-entry[open] summary h3 {
+  color: color-mix(in srgb, var(--accent-color), #000000 25%);
+}
+
+.faq-plain summary i {
+  flex-shrink: 0;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--accent-color);
+}
+
+.faq-plain .faq-entry[open] .faq-icon-plus,
+.faq-plain .faq-entry:not([open]) .faq-icon-minus {
+  display: none;
+}
+
+.faq-plain .faq-entry p {
+  margin: 0;
+  padding: 0 20px 18px;
+}
+
+.faq-plain .faq-more {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .faq-plain .faq-more {
+    display: block;
+    margin-top: 20px;
+    text-align: center;
+  }
+
+  .faq-plain .faq-more .cta-btn {
+    background: transparent;
+  }
+
+  .faq-plain .faq-list.is-collapsed .faq-extra {
+    display: none;
+  }
+}
+
+@keyframes faq-open {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.motion .faq-plain .faq-entry[open] p {
+  animation: faq-open 0.25s ease-out;
+}
+
+/* Clients Section */
+#clients {
+  --clients-accent: #149ddd;
+  --clients-dot: rgba(128, 128, 128, 0.35);
+  padding: 60px 0;
+  overflow: hidden;
+}
+
+#clients .clients-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+#clients .swiper-wrapper {
+  height: auto;
+  align-items: center;
+}
+
+#clients .swiper-slide a {
+  display: block;
+}
+
+#clients .swiper-slide img {
+  display: block;
+  width: 100%;
+  max-width: 130px;
+  height: auto;
+  margin: 0 auto;
+  opacity: 0.5;
+  filter: grayscale(100%);
+  transition: 0.3s;
+}
+
+#clients .swiper-slide img:hover,
+#clients .swiper-slide a:focus-visible img {
+  opacity: 1;
+  filter: none;
+}
+
+#clients .swiper-pagination {
+  position: relative;
+  margin-top: 20px;
+}
+
+#clients .swiper-pagination-bullet {
+  width: 12px;
+  height: 12px;
+  opacity: 1;
+  background-color: var(--clients-dot);
+}
+
+#clients .swiper-pagination-bullet-active {
+  background-color: var(--clients-accent);
+}
+
+/* Testimonials Section */
+#testimonials {
+  position: relative;
+  padding: 36px 0;
+  overflow: hidden;
+  color: #ffffff;
+  background-color: #060606;
+}
+
+#testimonials::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(4, 11, 20, 0.8);
+}
+
+#testimonials .testimonials-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+
+#testimonials .testimonials-container {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 12px;
+  box-sizing: border-box;
+}
+
+#testimonials .swiper-wrapper {
+  height: auto;
+}
+
+#testimonials .testimonial-item {
+  text-align: center;
+  min-height: 0;
+}
+
+#testimonials .testimonial-img {
+  display: block;
+  box-sizing: border-box;
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  margin: 0 auto;
+  border-radius: 50%;
+  border: 4px solid rgba(255, 255, 255, 0.15);
+}
+
+#testimonials .testimonial-item h3 {
+  margin: 8px 0 2px;
+  font-size: 17px;
+  font-weight: bold;
+  color: #ffffff;
+}
+
+#testimonials .testimonial-country {
+  margin-bottom: 8px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+#testimonials .stars {
+  margin-bottom: 15px;
+}
+
+#testimonials .stars i {
+  margin: 0 1px;
+  color: #ffc107;
+}
+
+#testimonials .testimonial-item p {
+  margin: 0 auto 8px;
+  padding: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  font-style: italic;
+  color: #ffffff;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* Cancel the template's speech-bubble arrow */
+#testimonials .testimonial-item p::after {
+  content: none;
+}
+
+#testimonials .quote-icon-left,
+#testimonials .quote-icon-right {
+  display: inline-block;
+  position: relative;
+  font-size: 20px;
+  line-height: 0;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+#testimonials .quote-icon-left {
+  left: -5px;
+}
+
+#testimonials .quote-icon-right {
+  right: -5px;
+  top: 10px;
+  transform: scale(-1, -1);
+}
+
+#testimonials .swiper-pagination {
+  position: relative;
+  margin-top: 10px;
+}
+
+#testimonials .swiper-pagination-bullet {
+  width: 9px;
+  height: 9px;
+  opacity: 0.5;
+  background-color: rgba(255, 255, 255, 0.5);
+  border: 0;
+}
+
+#testimonials .swiper-pagination-bullet-active {
+  opacity: 1;
+  background-color: #ffffff;
+}
+
+@media (min-width: 992px) {
+  #testimonials .testimonial-item p {
+    width: 80%;
+  }
+}
+
+/*--------------------------------------------------------------
+# Insights (blog)
+--------------------------------------------------------------*/
+.post-narrow {
+  max-width: 800px;
+}
+
+.post-narrow.ms-0 {
+  padding-left: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+}
+
+.post-meta {
+  font-size: 14px;
+  color: color-mix(in srgb, var(--default-color), transparent 25%);
+  margin-bottom: 12px;
+}
+
+.post-figure {
+  max-width: 420px;
+  margin: 0 0 24px;
+}
+
+.post-figure img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.post-figure figcaption {
+  font-size: 14px;
+  margin-top: 8px;
+  color: color-mix(in srgb, var(--default-color), transparent 25%);
+}
+
+.post p,
+.post li {
+  line-height: 1.75;
+}
+
+.post h2 {
+  font-size: 24px;
+  font-weight: 700;
+  margin: 36px 0 12px;
+}
+
+.post h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 24px 0 8px;
+}
+
+.post li {
+  margin-bottom: 8px;
+}
+
+.post-quote {
+  margin: 24px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--accent-color);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.post-quote p:last-child {
+  margin-bottom: 0;
+}
+
+.post-callout {
+  margin: 32px 0;
+  padding: 20px 24px;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--accent-color), transparent 92%);
+}
+
+.post-callout strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--heading-color);
+}
+
+.post-author {
+  margin-top: 48px;
+  padding-top: 8px;
+  border-top: 1px solid color-mix(in srgb, var(--default-color), transparent 85%);
+}
+
+.post-author h2 {
+  font-size: 18px;
+  margin-top: 24px;
+}
+
+.post-card {
+  position: relative;
+  height: 100%;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--default-color), transparent 88%);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.post-card:hover,
+.post-card:focus-within {
+  border-color: color-mix(in srgb, var(--accent-color), transparent 50%);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--accent-color), transparent 85%);
+}
+
+.post-card h2 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.post-card h2 a {
+  color: var(--heading-color);
+}
+
+.post-card p:last-child {
+  margin-bottom: 0;
+}
+
+/*--------------------------------------------------------------
+# Motion
+# main.js adds .motion to <html> unless the visitor prefers reduced motion,
+# so without it everything below simply shows in its finished state.
+--------------------------------------------------------------*/
+
+/* Section titles: underline grows from left to right */
+.motion .section-title[data-aos] h2:after {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s ease-out 0.3s;
+}
+
+.motion .section-title[data-aos].aos-animate h2:after {
+  transform: scaleX(1);
+}
+
+/* Hero: one slow zoom on the portrait */
+@keyframes hero-zoom {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.05);
+  }
+}
+
+.motion .index-page .hero img {
+  transform-origin: 60% 25%;
+  animation: hero-zoom 15s ease-out both;
+}
+
+/* Journey: the line draws with the scroll (--draw is set in main.js) */
+.motion .resume .resume-item {
+  border-left-color: color-mix(in srgb, var(--accent-color), transparent 80%);
+}
+
+.motion .resume .resume-item::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: var(--accent-color);
+  transform: scaleY(var(--draw, 0));
+  transform-origin: top;
+  transition: transform 0.25s ease-out;
+}
+
+.motion .resume .resume-item::before {
+  z-index: 1;
+  border-color: color-mix(in srgb, var(--accent-color), var(--background-color) 65%);
+  transition: background-color 0.4s, border-color 0.4s, box-shadow 0.4s;
+}
+
+.motion .resume .resume-item.is-reached::before {
+  background: var(--accent-color);
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent-color), transparent 82%);
+}
+
+/* Ventures: linked cards lift with a soft glow */
+.services .service-item:has(.stretched-link) {
+  isolation: isolate;
+}
+
+.services .service-item:has(.stretched-link)::before {
+  content: "";
+  position: absolute;
+  inset: -14px -2px;
+  z-index: -1;
+  border-radius: 12px;
+  background: var(--surface-color);
+  border: 1px solid color-mix(in srgb, var(--accent-color), transparent 75%);
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--accent-color), transparent 78%);
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.services .service-item .venture-cta i {
+  display: inline-block;
+  transition: transform 0.3s ease-out;
+}
+
+.services .service-item:has(.stretched-link):focus-within::before {
+  opacity: 1;
+}
+
+/* Keep the AOS entrance timing, but let the lift respond at once */
+.motion .services .service-item[data-aos][data-aos-delay]:has(.stretched-link) {
+  transition-property: opacity, transform, translate;
+  transition-duration: 0.6s, 0.6s, 0.3s;
+}
+
+.motion .services .service-item[data-aos][data-aos-delay="100"].aos-animate:has(.stretched-link) {
+  transition-delay: 0.1s, 0.1s, 0s;
+}
+
+.motion .services .service-item[data-aos][data-aos-delay="200"].aos-animate:has(.stretched-link) {
+  transition-delay: 0.2s, 0.2s, 0s;
+}
+
+.motion .services .service-item[data-aos][data-aos-delay="300"].aos-animate:has(.stretched-link) {
+  transition-delay: 0.3s, 0.3s, 0s;
+}
+
+@media (hover: hover) {
+  .services .service-item:has(.stretched-link):hover::before {
+    opacity: 1;
+  }
+
+  .motion .services .service-item:has(.stretched-link):hover {
+    translate: 0 -5px;
+  }
+
+  .motion .services .service-item:hover .venture-cta i {
+    transform: translateX(6px);
+  }
+}
+
+/* Reviews: background glow drifts slowly */
+@keyframes testimonials-drift {
+  from {
+    transform: scale(1.15) translate(-3%, -2%);
+  }
+
+  to {
+    transform: scale(1.15) translate(3%, 2%);
+  }
+}
+
+.motion #testimonials .testimonials-bg {
+  animation: testimonials-drift 20s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
   }
 }

@@ -25,8 +25,9 @@
           get('message');
         let url = 'https://wa.me/' + whatsapp + '?text=' + encodeURIComponent(text);
         thisForm.querySelector('.error-message').classList.remove('d-block');
-        let win = window.open(url, '_blank', 'noopener');
-        if (!win) { window.location.href = url; }
+        // No 'noopener' feature here: it makes window.open return null even on success
+        let win = window.open(url, '_blank');
+        if (win) { win.opener = null; } else { window.location.href = url; }
         thisForm.querySelector('.sent-message').classList.add('d-block');
         thisForm.reset();
         return;

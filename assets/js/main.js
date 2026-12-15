@@ -80,10 +80,51 @@
   document.addEventListener('scroll', toggleScrollTop);
 
   /**
+   * Motion: CSS animations only run when <html> has .motion
+   */
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) document.documentElement.classList.add('motion');
+
+  /**
+   * Draw the journey timeline as it is scrolled into view
+   */
+  const timelineItems = reduceMotion ? [] : [...document.querySelectorAll('.resume .resume-item')];
+  if (timelineItems.length) {
+    const drawn = new Map(timelineItems.map(item => [item, 0]));
+    let queued = false;
+
+    const drawTimeline = () => {
+      queued = false;
+      const line = window.innerHeight * 0.75;
+      const atPageEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      timelineItems.forEach(item => {
+        const box = item.getBoundingClientRect();
+        const progress = atPageEnd ? 1 : Math.min(1, (line - box.top) / box.height);
+        if (progress <= drawn.get(item)) return; // never un-draw
+        drawn.set(item, progress);
+        item.style.setProperty('--draw', progress.toFixed(3));
+        item.classList.add('is-reached');
+      });
+    };
+    const queueDraw = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(drawTimeline);
+    };
+
+    window.addEventListener('load', queueDraw);
+    window.addEventListener('resize', queueDraw);
+    document.addEventListener('scroll', queueDraw, { passive: true });
+    // The columns move while they fade in, so measure again afterwards
+    document.querySelectorAll('.resume').forEach(el => el.addEventListener('transitionend', queueDraw));
+  }
+
+  /**
    * Animation on scroll function and init
    */
   function aosInit() {
     AOS.init({
+      disable: reduceMotion,
       duration: 600,
       easing: 'ease-in-out',
       once: true,
@@ -96,7 +137,7 @@
    * Init typed.js
    */
   const selectTyped = document.querySelector('.typed');
-  if (selectTyped) {
+  if (selectTyped && !reduceMotion) {
     let typed_strings = selectTyped.getAttribute('data-typed-items');
     typed_strings = typed_strings.split(',');
     new Typed('.typed', {
@@ -105,6 +146,26 @@
       typeSpeed: 100,
       backSpeed: 50,
       backDelay: 2000
+    });
+  }
+
+  /**
+   * FAQ "show more" (only visible on phones, see .faq-more in main.css)
+   */
+  const faqList = document.querySelector('.faq-list');
+  const faqMore = document.querySelector('.faq-more button');
+  if (faqList && faqMore) {
+    const setCollapsed = collapsed => {
+      faqList.classList.toggle('is-collapsed', collapsed);
+      faqMore.setAttribute('aria-expanded', String(!collapsed));
+      faqMore.textContent = collapsed ? 'Show more questions' : 'Show fewer questions';
+    };
+    setCollapsed(true);
+    faqMore.hidden = false;
+    faqMore.addEventListener('click', () => {
+      const collapse = !faqList.classList.contains('is-collapsed');
+      setCollapsed(collapse);
+      if (collapse) faqMore.scrollIntoView({ block: 'center', behavior: 'auto' });
     });
   }
 
@@ -145,14 +206,16 @@
     let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
     let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
 
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
-      });
+    // Lay out immediately: images have width/height set, and lazy-loaded ones
+    // would otherwise hold up imagesLoaded until the visitor scrolls to them.
+    let initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
+      itemSelector: '.isotope-item',
+      layoutMode: layout,
+      filter: filter,
+      sortBy: sort
+    });
+    imagesLoaded(isotopeItem.querySelector('.isotope-container')).on('progress', function() {
+      initIsotope.layout();
     });
 
     isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
